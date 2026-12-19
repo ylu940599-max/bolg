@@ -1,0 +1,534 @@
+/* ============================================================
+ * 首页个人主页卡片区 —— 参考 Ivo's Homepage (ivoinkwell.xyz)
+ * 纯新增样式，不修改主题原有 CSS
+ * 颜色一律使用 mdui 的 --mdui-color-* 变量，自动跟随明/暗主题
+ * ============================================================ */
+
+/* ---------- 极光背景（fixed，铺满视口，位于内容之下） ---------- */
+.ivo-home-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ivo-home-aurora__blob {
+  position: absolute;
+  width: 46vw;
+  height: 46vw;
+  min-width: 360px;
+  min-height: 360px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .32;
+  will-change: transform;
+}
+.ivo-home-aurora__blob--a {
+  top: -12vw;
+  left: -8vw;
+  background: radial-gradient(circle at 35% 35%, #6d8bff, #a06bff 55%, transparent 72%);
+  animation: ivo-aurora-float-a 18s ease-in-out infinite alternate;
+}
+.ivo-home-aurora__blob--b {
+  bottom: -16vw;
+  right: -6vw;
+  background: radial-gradient(circle at 60% 40%, #38d6c0, #4f8cff 55%, transparent 72%);
+  animation: ivo-aurora-float-b 22s ease-in-out infinite alternate;
+}
+.ivo-home-noise {
+  position: absolute;
+  inset: 0;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes ivo-aurora-float-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(7vw, 6vw, 0) scale(1.12); }
+}
+@keyframes ivo-aurora-float-b {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-8vw, -5vw, 0) scale(1.08); }
+}
+
+/* ---------- 容器 ---------- */
+.ivo-home-wrap {
+  max-width: 70rem;
+  margin: 0 auto 2rem;
+  padding: 1.6rem 1rem .4rem;
+  position: relative;
+  z-index: 1;
+}
+.ivo-home-heading {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 1.1rem;
+  padding-left: .2rem;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+.ivo-home-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(var(--mdui-color-outline-variant) / .7), transparent);
+}
+
+/* ---------- 网格 ---------- */
+.ivo-home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.ivo-home-card {
+  --ivo-angle: 0deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: 1.25rem;
+  border-radius: 22px;
+  border: 1px solid rgb(var(--mdui-color-outline-variant) / .45);
+  background: rgb(var(--mdui-color-surface-container-low) / .72);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 8px 26px rgb(var(--mdui-color-shadow) / .08);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+  animation: ivo-card-in .7s cubic-bezier(.2,.8,.2,1) both;
+}
+/* 入场顺序错落 */
+.ivo-home-card:nth-child(1) { animation-delay: .05s; }
+.ivo-home-card:nth-child(2) { animation-delay: .11s; }
+.ivo-home-card:nth-child(3) { animation-delay: .17s; }
+.ivo-home-card:nth-child(4) { animation-delay: .23s; }
+.ivo-home-card:nth-child(5) { animation-delay: .29s; }
+.ivo-home-card:nth-child(6) { animation-delay: .35s; }
+.ivo-home-card:nth-child(7) { animation-delay: .41s; }
+.ivo-home-card:nth-child(8) { animation-delay: .47s; }
+.ivo-home-card:nth-child(9) { animation-delay: .53s; }
+.ivo-home-card:nth-child(10) { animation-delay: .59s; }
+
+@keyframes ivo-card-in {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 渐变描边（hover 显现） */
+.ivo-home-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--ivo-angle), #6d8bff, #a06bff, #38d6c0, #6d8bff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+/* 扫光 */
+.ivo-home-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / .16), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+@property --ivo-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* hover 效果：渐变边框 + 光晕 + 上浮 */
+.ivo-home-grid.ivo-fx-border .ivo-home-card:hover::before {
+  opacity: 1;
+  animation: ivo-border-spin 4s linear infinite;
+}
+@keyframes ivo-border-spin {
+  to { --ivo-angle: 360deg; }
+}
+.ivo-home-grid.ivo-fx-glow .ivo-home-card:hover {
+  box-shadow: 0 16px 40px rgb(var(--mdui-color-primary) / .20), 0 0 0 1px rgb(var(--mdui-color-primary) / .25);
+  border-color: rgb(var(--mdui-color-primary) / .5);
+}
+.ivo-home-grid.ivo-fx-sheen .ivo-home-card:hover::after {
+  animation: ivo-sheen .9s ease;
+}
+@keyframes ivo-sheen {
+  to { left: 140%; }
+}
+.ivo-home-grid.ivo-fx-tilt .ivo-home-card {
+  transition: transform .12s ease-out, box-shadow .35s ease, border-color .35s ease;
+}
+
+/* 跨列卡片 */
+.ivo-home-card--profile { grid-column: span 2; grid-row: span 2; }
+.ivo-home-card--wide    { grid-column: span 2; }
+
+/* ---------- 资料卡 ---------- */
+.ivo-profile {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: .4rem .5rem;
+}
+.ivo-profile__top {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.ivo-profile__avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgb(var(--mdui-color-primary) / .55);
+  box-shadow: 0 6px 20px rgb(var(--mdui-color-primary) / .25);
+  flex: none;
+}
+.ivo-profile__name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: rgb(var(--mdui-color-on-surface));
+}
+.ivo-profile__handle {
+  margin: .2rem 0 0;
+  font-size: .9rem;
+  color: rgb(var(--mdui-color-primary));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.ivo-profile__bio {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.7;
+  color: rgb(var(--mdui-color-on-surface-variant));
+  min-height: 3.2em;
+}
+.ivo-profile__bio .ivo-type-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: rgb(var(--mdui-color-primary));
+  animation: ivo-blink 1s steps(1) infinite;
+}
+@keyframes ivo-blink { 50% { opacity: 0; } }
+.ivo-profile__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.ivo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .32rem .7rem;
+  font-size: .76rem;
+  border-radius: 999px;
+  background: rgb(var(--mdui-color-primary-container));
+  color: rgb(var(--mdui-color-on-primary-container));
+  font-weight: 500;
+}
+.ivo-chip--plain {
+  background: rgb(var(--mdui-color-surface-container-high));
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+.ivo-profile__meta {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  font-size: .78rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+.ivo-profile__meta svg { width: 15px; height: 15px; stroke: rgb(var(--mdui-color-primary)); }
+
+/* ---------- 通用卡片标题 ---------- */
+.ivo-card__title {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .3rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+.ivo-card__title svg { width: 16px; height: 16px; stroke: rgb(var(--mdui-color-primary)); }
+.ivo-card__value { font-size: 1.05rem; font-weight: 600; color: rgb(var(--mdui-color-on-surface)); }
+
+/* ---------- 时钟 ---------- */
+.ivo-clock { gap: .8rem; }
+.ivo-clock__digits {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.ivo-clock__cell {
+  min-width: 2.6ch;
+  padding: .35rem .45rem;
+  text-align: center;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 12px;
+  background: rgb(var(--mdui-color-surface-container-high));
+  color: rgb(var(--mdui-color-on-surface));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08);
+}
+.ivo-clock__sep {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: rgb(var(--mdui-color-primary));
+  animation: ivo-blink 1s steps(1) infinite;
+}
+.ivo-clock__zone { font-size: .72rem; color: rgb(var(--mdui-color-on-surface-variant)); }
+
+/* ---------- 主题切换 ---------- */
+.ivo-theme__row { display: flex; gap: .5rem; }
+.ivo-theme__btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  padding: .7rem .3rem;
+  border: 1px solid rgb(var(--mdui-color-outline-variant) / .6);
+  border-radius: 14px;
+  background: rgb(var(--mdui-color-surface-container-high) / .6);
+  color: rgb(var(--mdui-color-on-surface-variant));
+  font-size: .72rem;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+.ivo-theme__btn:hover { transform: translateY(-2px); }
+.ivo-theme__btn.is-active {
+  border-color: rgb(var(--mdui-color-primary));
+  background: rgb(var(--mdui-color-primary-container));
+  color: rgb(var(--mdui-color-on-primary-container));
+}
+.ivo-theme__btn svg { width: 20px; height: 20px; stroke: currentColor; }
+
+/* ---------- 社交 ---------- */
+.ivo-social__list { display: flex; flex-wrap: wrap; gap: .6rem; }
+.ivo-social__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .8rem;
+  border-radius: 12px;
+  background: rgb(var(--mdui-color-surface-container-high) / .7);
+  color: rgb(var(--mdui-color-on-surface));
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 500;
+  transition: all .25s cubic-bezier(.2,.8,.2,1);
+}
+.ivo-social__link:hover {
+  transform: translateY(-3px);
+  background: rgb(var(--mdui-color-primary-container));
+  color: rgb(var(--mdui-color-on-primary-container));
+}
+.ivo-social__link svg { width: 17px; height: 17px; stroke: currentColor; }
+
+/* ---------- 作品 / 磁贴 ---------- */
+.ivo-crafts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.ivo-craft {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .8rem;
+  border-radius: 14px;
+  background: rgb(var(--mdui-color-surface-container-high) / .65);
+  color: rgb(var(--mdui-color-on-surface));
+  text-decoration: none;
+  transition: all .25s cubic-bezier(.2,.8,.2,1);
+}
+.ivo-craft:hover {
+  transform: translateY(-3px);
+  background: rgb(var(--mdui-color-primary-container));
+  color: rgb(var(--mdui-color-on-primary-container));
+}
+.ivo-craft svg { width: 19px; height: 19px; stroke: rgb(var(--mdui-color-primary)); }
+.ivo-craft:hover svg { stroke: rgb(var(--mdui-color-on-primary-container)); }
+.ivo-craft__name { font-size: .88rem; font-weight: 600; }
+.ivo-craft__desc { font-size: .7rem; opacity: .75; line-height: 1.35; }
+
+/* ---------- 友链 ---------- */
+.ivo-friends { display: flex; flex-direction: column; gap: .5rem; }
+.ivo-friend {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .5rem .6rem;
+  border-radius: 12px;
+  background: rgb(var(--mdui-color-surface-container-high) / .6);
+  text-decoration: none;
+  transition: all .25s ease;
+}
+.ivo-friend:hover { transform: translateX(4px); background: rgb(var(--mdui-color-primary-container) / .6); }
+.ivo-friend__avatar {
+  width: 34px; height: 34px; border-radius: 9px; object-fit: cover; flex: none;
+  background: var(--ivo-friend-color, rgb(var(--mdui-color-primary)));
+  display: grid; place-items: center; color: #fff; font-weight: 700; font-size: .85rem;
+}
+.ivo-friend__info { min-width: 0; }
+.ivo-friend__name { font-size: .85rem; font-weight: 600; color: rgb(var(--mdui-color-on-surface)); }
+.ivo-friend__desc {
+  font-size: .7rem; color: rgb(var(--mdui-color-on-surface-variant));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px;
+}
+
+/* ---------- RSS / Console 触发 ---------- */
+.ivo-action {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  padding: .8rem;
+  border: 1px dashed rgb(var(--mdui-color-outline-variant) / .8);
+  border-radius: 14px;
+  background: transparent;
+  color: rgb(var(--mdui-color-on-surface));
+  text-align: left;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+.ivo-action:hover {
+  border-style: solid;
+  border-color: rgb(var(--mdui-color-primary));
+  background: rgb(var(--mdui-color-primary-container) / .5);
+}
+.ivo-action svg { width: 20px; height: 20px; stroke: rgb(var(--mdui-color-primary)); flex: none; }
+.ivo-action__text { flex: 1; }
+.ivo-action__text b { display: block; font-size: .88rem; }
+.ivo-action__text span { display: block; font-size: .7rem; color: rgb(var(--mdui-color-on-surface-variant)); margin-top: .15rem; }
+.ivo-action__arrow { color: rgb(var(--mdui-color-primary)); font-size: 1.1rem; }
+
+/* ---------- Console 解锁弹窗 ---------- */
+.ivo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / .45);
+  backdrop-filter: blur(8px);
+}
+.ivo-modal.is-open { display: flex; animation: ivo-fade .25s ease; }
+@keyframes ivo-fade { from { opacity: 0; } to { opacity: 1; } }
+.ivo-modal__panel {
+  width: min(440px, 100%);
+  max-height: 84vh;
+  overflow: auto;
+  padding: 1.5rem;
+  border-radius: 22px;
+  background: rgb(var(--mdui-color-surface-container-low));
+  color: rgb(var(--mdui-color-on-surface));
+  box-shadow: 0 24px 70px rgb(0 0 0 / .35);
+  animation: ivo-panel .35s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes ivo-panel { from { transform: translateY(18px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.ivo-modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.ivo-modal__title { font-size: 1.1rem; font-weight: 700; }
+.ivo-modal__subtitle { font-size: .78rem; color: rgb(var(--mdui-color-on-surface-variant)); margin-top: .2rem; }
+.ivo-modal__close {
+  border: none; background: rgb(var(--mdui-color-surface-container-high)); color: rgb(var(--mdui-color-on-surface));
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; line-height: 1;
+}
+.ivo-modal__label { display: block; font-size: .78rem; color: rgb(var(--mdui-color-on-surface-variant)); margin-bottom: .4rem; }
+.ivo-modal__input {
+  width: 100%; padding: .75rem .9rem; border-radius: 12px; box-sizing: border-box;
+  border: 1px solid rgb(var(--mdui-color-outline-variant));
+  background: rgb(var(--mdui-color-surface-container-high));
+  color: rgb(var(--mdui-color-on-surface)); outline: none; font-size: .95rem;
+}
+.ivo-modal__input:focus { border-color: rgb(var(--mdui-color-primary)); box-shadow: 0 0 0 3px rgb(var(--mdui-color-primary) / .15); }
+.ivo-modal__unlock {
+  margin-top: .8rem; width: 100%; padding: .75rem; border: none; border-radius: 12px; cursor: pointer;
+  background: rgb(var(--mdui-color-primary)); color: rgb(var(--mdui-color-on-primary)); font-weight: 600; font-size: .92rem;
+}
+.ivo-modal__err { min-height: 1.2em; margin: .5rem 0 0; color: #e5484d; font-size: .78rem; }
+.ivo-console-group { margin-top: 1.1rem; }
+.ivo-console-group__label {
+  font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: rgb(var(--mdui-color-primary)); margin-bottom: .5rem;
+}
+.ivo-console-item {
+  display: flex; align-items: center; gap: .7rem; padding: .6rem .7rem; margin-bottom: .4rem;
+  border-radius: 12px; background: rgb(var(--mdui-color-surface-container-high));
+  text-decoration: none; color: rgb(var(--mdui-color-on-surface)); transition: all .2s ease;
+}
+.ivo-console-item:hover { transform: translateX(3px); background: rgb(var(--mdui-color-primary-container)); }
+.ivo-console-item svg { width: 18px; height: 18px; stroke: rgb(var(--mdui-color-primary)); flex: none; }
+.ivo-console-item b { font-size: .85rem; }
+.ivo-console-item span { display: block; font-size: .7rem; color: rgb(var(--mdui-color-on-surface-variant)); }
+.ivo-modal__hint { margin-top: 1rem; font-size: .68rem; color: rgb(var(--mdui-color-on-surface-variant)); line-height: 1.5; }
+
+/* ---------- WELCOME 开场动画 ---------- */
+.ivo-welcome {
+  position: fixed; inset: 0; z-index: 100001;
+  display: grid; place-items: center;
+  background: rgb(var(--mdui-color-surface));
+}
+.ivo-welcome.is-hide { animation: ivo-welcome-out .6s ease forwards; }
+.ivo-welcome__text {
+  font-size: clamp(2rem, 8vw, 5rem); font-weight: 800; letter-spacing: .18em;
+  color: rgb(var(--mdui-color-on-surface)); white-space: nowrap;
+}
+.ivo-welcome__text::after {
+  content: ""; display: inline-block; width: .12em; height: 1em; margin-left: .06em;
+  background: rgb(var(--mdui-color-primary)); vertical-align: -.12em;
+  animation: ivo-blink .7s steps(1) infinite;
+}
+@keyframes ivo-welcome-out { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- 自定义光标（配置开启才注入本类） ---------- */
+.ivo-cursor-dot, .ivo-cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 100002; pointer-events: none;
+  border-radius: 50%; transform: translate(-50%, -50%);
+}
+.ivo-cursor-dot { width: 6px; height: 6px; background: rgb(var(--mdui-color-primary)); }
+.ivo-cursor-ring {
+  width: 30px; height: 30px; border: 1.5px solid rgb(var(--mdui-color-primary) / .6);
+  transition: width .2s ease, height .2s ease, background .2s ease;
+}
+.ivo-cursor-ring.is-hover { width: 46px; height: 46px; background: rgb(var(--mdui-color-primary) / .12); }
+@media (pointer: coarse) { .ivo-cursor-dot, .ivo-cursor-ring { display: none; } }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .ivo-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ivo-home-wrap { padding: 1.2rem .8rem .2rem; }
+  .ivo-home-grid { grid-template-columns: 1fr; gap: .8rem; }
+  .ivo-home-card--profile, .ivo-home-card--wide { grid-column: span 1; grid-row: auto; }
+  .ivo-profile__avatar { width: 68px; height: 68px; }
+  .ivo-profile__name { font-size: 1.3rem; }
+  .ivo-clock__cell { font-size: 1.5rem; }
+}
+
+/* 尊重减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .ivo-home-card, .ivo-home-aurora__blob, .ivo-welcome { animation: none !important; transition: none !important; }
+}
