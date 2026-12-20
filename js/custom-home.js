@@ -40,7 +40,7 @@
 
     // 社交链接
     social: [
-      { name: 'GitHub', icon: 'github', url: 'https://github.com/ivoinkwell' },
+      { name: 'GitHub', icon: 'github', url: 'https://github.com/ylu940599-max' },
       { name: 'X', icon: 'x', url: 'https://x.com/Ivoinkwell' },
       { name: 'Telegram', icon: 'telegram', url: 'https://t.me/ivoinkwell' },
       { name: 'Mail', icon: 'mail', url: 'mailto:contact@ivoinkwell.xyz' }
@@ -48,11 +48,12 @@
 
     // 作品 / 常用入口磁贴
     crafts: [
-      { name: 'Blog',      desc: 'Tech sharing & life notes', icon: 'book',     url: '/' },
-      { name: 'Docs',      desc: 'My knowledge base',        icon: 'file',     url: '/' },
-      { name: 'Cloud',     desc: 'A file storage',           icon: 'cloud',    url: '/' },
-      { name: 'Codec',     desc: 'CTF encoding / decoding',  icon: 'code',     url: '/' },
-      { name: 'GitHub',    desc: 'Open source repos',        icon: 'github',   url: 'https://github.com/ivoinkwell' }
+      { name: 'Blog',      desc: 'Tech sharing & life notes', icon: 'book',     url: '/diary/' },
+      { name: 'Docs',      desc: 'My knowledge base',        icon: 'file',     url: '/categories/' },
+      // 以下两个磁贴暂无对应服务，注释保留（需要时取消注释即可）
+      // { name: 'Cloud',     desc: 'A file storage',           icon: 'cloud',    url: '/' },
+      // { name: 'Codec',     desc: 'CTF encoding / decoding',  icon: 'code',     url: '/' },
+      { name: 'GitHub',    desc: 'Open source repos',        icon: 'github',   url: 'https://github.com/ylu940599-max' }
     ],
 
     // 友链（取自你已有的 source/_data/links.yml）
