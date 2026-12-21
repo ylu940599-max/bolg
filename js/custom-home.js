@@ -326,31 +326,65 @@
   }
 
   function initTheme() {
-    var btns = document.querySelectorAll('.ivo-theme__btn');
-    if (!btns.length) return;
-    // 当前模式：优先读主题已有的 localStorage.displayMode
     var current;
     try { current = localStorage.getItem('displayMode') || 'auto'; } catch (e) { current = 'auto'; }
 
+    function isDark(mode) {
+      return mode === 'dark' || (mode === 'auto' &&
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+
+    // 统一应用：直接切换 body 的明暗 class，不依赖"隐藏菜单转发事件"的链路
     function apply(mode) {
       current = mode;
-      var dark = mode === 'dark' || (mode === 'auto' &&
-        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var dark = isDark(mode);
       document.body.classList.toggle('mdui-theme-dark', dark);
       document.body.classList.toggle('mdui-theme-light', !dark);
       try { localStorage.setItem('displayMode', mode); } catch (e) {}
-      // 同步主题顶栏的下拉菜单（如果存在），保持两处一致
+      // 仅同步桌面菜单的显示值，不派发 change（避免移动端隐藏组件异常）
       var menu = document.querySelector('.appbar-display-mode');
-      if (menu && menu.value !== mode) {
-        menu.value = mode;
-        menu.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-      btns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-mode') === mode); });
+      if (menu) { try { if (menu.value !== mode) menu.value = mode; } catch (e) {} }
+      var icon = document.querySelector('.appbar-display-mode-icon');
+      if (icon) icon.name = mode + '_mode';
+      // 同步卡片区按钮高亮
+      document.querySelectorAll('.ivo-theme__btn').forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-mode') === mode);
+      });
     }
 
-    btns.forEach(function (b) {
+    // 1) 首页卡片区的三个按钮
+    document.querySelectorAll('.ivo-theme__btn').forEach(function (b) {
       b.addEventListener('click', function () { apply(b.getAttribute('data-mode')); });
     });
+
+    // 2) 手机端顶栏「显示模式」弹窗的三个选项：capture 阶段直接接管，
+    //    确保触摸点击时立即切换，不依赖隐藏在桌面菜单里的 change 转发
+    ['light', 'dark', 'auto'].forEach(function (mode) {
+      var el = document.getElementById('mobile-mode-' + mode);
+      if (el) el.addEventListener('click', function () { apply(mode); }, true);
+    });
+
+    // 3) 桌面端菜单变化时，同步卡片按钮高亮与图标
+    var menu = document.querySelector('.appbar-display-mode');
+    if (menu) {
+      menu.addEventListener('change', function () {
+        var m = menu.value || 'auto';
+        document.querySelectorAll('.ivo-theme__btn').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-mode') === m);
+        });
+        var icon = document.querySelector('.appbar-display-mode-icon');
+        if (icon) icon.name = m + '_mode';
+      });
+    }
+
+    // 4) 跟随系统模式下，响应系统主题变化
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function () { if (current === 'auto') apply('auto'); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+
     apply(current);
   }
 
@@ -493,16 +527,21 @@
 
     initTypewriter();
     initClock();
-    initTheme();
     initTilt();
     initConsole();
     initCustomCursor();
     initWelcome();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', build);
-  } else {
+  // 主题切换需在所有页面生效（手机端弹窗在文章页也存在），故独立于 build 调用
+  function boot() {
+    initTheme();
     build();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();
