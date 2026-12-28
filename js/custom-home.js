@@ -535,9 +535,24 @@
     initWelcome();
   }
 
+  // 隐藏侧边栏已在 _config.yml 注释掉的菜单项
+  // 作用：浏览器若缓存了旧版 HTML（max-age=600），仍不会把已隐藏的项显示出来
+  // 若以后要恢复这些菜单，需同时从下面数组和 _config.yml 的注释中移除
+  function hideNavItems() {
+    var hiddenPaths = ['/tags/', '/about/', '/shuoshuo/'];
+    document.querySelectorAll('.nav-list mdui-list-item[href]').forEach(function (item) {
+      var href = item.getAttribute('href') || '';
+      if (hiddenPaths.some(function (p) { return href === p || href.indexOf(p) === 0; })) {
+        item.hidden = true;
+        item.style.display = 'none';
+      }
+    });
+  }
+
   // 主题切换需在所有页面生效（手机端弹窗在文章页也存在），故独立于 build 调用
   // 注意：必须先 build() 注入 THEME 卡片按钮，再 initTheme() 绑定点击与高亮
   function boot() {
+    hideNavItems();
     build();
     initTheme();
   }
