@@ -532,3 +532,108 @@
 @media (prefers-reduced-motion: reduce) {
   .ivo-home-card, .ivo-home-aurora__blob, .ivo-welcome { animation: none !important; transition: none !important; }
 }
+
+/* ---------- 修复主题明暗切换（原 color.css 把变量映射包在 prefers-color-scheme 媒体查询内，导致系统浅色时手动切深色无效）---------- */
+body.mdui-theme-dark {
+  --mdui-color-primary: var(--mdui-color-primary-dark);
+  --mdui-color-surface-tint: var(--mdui-color-surface-tint-dark);
+  --mdui-color-on-primary: var(--mdui-color-on-primary-dark);
+  --mdui-color-primary-container: var(--mdui-color-primary-container-dark);
+  --mdui-color-on-primary-container: var(--mdui-color-on-primary-container-dark);
+  --mdui-color-secondary: var(--mdui-color-secondary-dark);
+  --mdui-color-on-secondary: var(--mdui-color-on-secondary-dark);
+  --mdui-color-secondary-container: var(--mdui-color-secondary-container-dark);
+  --mdui-color-on-secondary-container: var(--mdui-color-on-secondary-container-dark);
+  --mdui-color-tertiary: var(--mdui-color-tertiary-dark);
+  --mdui-color-on-tertiary: var(--mdui-color-on-tertiary-dark);
+  --mdui-color-tertiary-container: var(--mdui-color-tertiary-container-dark);
+  --mdui-color-on-tertiary-container: var(--mdui-color-on-tertiary-container-dark);
+  --mdui-color-error: var(--mdui-color-error-dark);
+  --mdui-color-on-error: var(--mdui-color-on-error-dark);
+  --mdui-color-error-container: var(--mdui-color-error-container-dark);
+  --mdui-color-on-error-container: var(--mdui-color-on-error-container-dark);
+  --mdui-color-background: var(--mdui-color-background-dark);
+  --mdui-color-on-background: var(--mdui-color-on-background-dark);
+  --mdui-color-surface: var(--mdui-color-surface-dark);
+  --mdui-color-on-surface: var(--mdui-color-on-surface-dark);
+  --mdui-color-surface-variant: var(--mdui-color-surface-variant-dark);
+  --mdui-color-on-surface-variant: var(--mdui-color-on-surface-variant-dark);
+  --mdui-color-outline: var(--mdui-color-outline-dark);
+  --mdui-color-outline-variant: var(--mdui-color-outline-variant-dark);
+  --mdui-color-shadow: var(--mdui-color-shadow-dark);
+  --mdui-color-scrim: var(--mdui-color-scrim-dark);
+  --mdui-color-inverse-surface: var(--mdui-color-inverse-surface-dark);
+  --mdui-color-inverse-on-surface: var(--mdui-color-inverse-on-surface-dark);
+  --mdui-color-inverse-primary: var(--mdui-color-inverse-primary-dark);
+  --mdui-color-primary-fixed: var(--mdui-color-primary-fixed-dark);
+  --mdui-color-on-primary-fixed: var(--mdui-color-on-primary-fixed-dark);
+  --mdui-color-primary-fixed-dim: var(--mdui-color-primary-fixed-dim-dark);
+  --mdui-color-on-primary-fixed-variant: var(--mdui-color-on-primary-fixed-variant-dark);
+  --mdui-color-secondary-fixed: var(--mdui-color-secondary-fixed-dark);
+  --mdui-color-on-secondary-fixed: var(--mdui-color-on-secondary-fixed-dark);
+  --mdui-color-secondary-fixed-dim: var(--mdui-color-secondary-fixed-dim-dark);
+  --mdui-color-on-secondary-fixed-variant: var(--mdui-color-on-secondary-fixed-variant-dark);
+  --mdui-color-tertiary-fixed: var(--mdui-color-tertiary-fixed-dark);
+  --mdui-color-on-tertiary-fixed: var(--mdui-color-on-tertiary-fixed-dark);
+  --mdui-color-tertiary-fixed-dim: var(--mdui-color-tertiary-fixed-dim-dark);
+  --mdui-color-on-tertiary-fixed-variant: var(--mdui-color-on-tertiary-fixed-variant-dark);
+  --mdui-color-surface-dim: var(--mdui-color-surface-dim-dark);
+  --mdui-color-surface-bright: var(--mdui-color-surface-bright-dark);
+  --mdui-color-surface-container-lowest: var(--mdui-color-surface-container-lowest-dark);
+  --mdui-color-surface-container-low: var(--mdui-color-surface-container-low-dark);
+  --mdui-color-surface-container: var(--mdui-color-surface-container-dark);
+  --mdui-color-surface-container-high: var(--mdui-color-surface-container-high-dark);
+  --mdui-color-surface-container-highest: var(--mdui-color-surface-container-highest-dark);
+    }
+
+body.mdui-theme-light {
+  --mdui-color-primary: var(--mdui-color-primary-light);
+  --mdui-color-surface-tint: var(--mdui-color-surface-tint-light);
+  --mdui-color-on-primary: var(--mdui-color-on-primary-light);
+  --mdui-color-primary-container: var(--mdui-color-primary-container-light);
+  --mdui-color-on-primary-container: var(--mdui-color-on-primary-container-light);
+  --mdui-color-secondary: var(--mdui-color-secondary-light);
+  --mdui-color-on-secondary: var(--mdui-color-on-secondary-light);
+  --mdui-color-secondary-container: var(--mdui-color-secondary-container-light);
+  --mdui-color-on-secondary-container: var(--mdui-color-on-secondary-container-light);
+  --mdui-color-tertiary: var(--mdui-color-tertiary-light);
+  --mdui-color-on-tertiary: var(--mdui-color-on-tertiary-light);
+  --mdui-color-tertiary-container: var(--mdui-color-tertiary-container-light);
+  --mdui-color-on-tertiary-container: var(--mdui-color-on-tertiary-container-light);
+  --mdui-color-error: var(--mdui-color-error-light);
+  --mdui-color-on-error: var(--mdui-color-on-error-light);
+  --mdui-color-error-container: var(--mdui-color-error-container-light);
+  --mdui-color-on-error-container: var(--mdui-color-on-error-container-light);
+  --mdui-color-background: var(--mdui-color-background-light);
+  --mdui-color-on-background: var(--mdui-color-on-background-light);
+  --mdui-color-surface: var(--mdui-color-surface-light);
+  --mdui-color-on-surface: var(--mdui-color-on-surface-light);
+  --mdui-color-surface-variant: var(--mdui-color-surface-variant-light);
+  --mdui-color-on-surface-variant: var(--mdui-color-on-surface-variant-light);
+  --mdui-color-outline: var(--mdui-color-outline-light);
+  --mdui-color-outline-variant: var(--mdui-color-outline-variant-light);
+  --mdui-color-shadow: var(--mdui-color-shadow-light);
+  --mdui-color-scrim: var(--mdui-color-scrim-light);
+  --mdui-color-inverse-surface: var(--mdui-color-inverse-surface-light);
+  --mdui-color-inverse-on-surface: var(--mdui-color-inverse-on-surface-light);
+  --mdui-color-inverse-primary: var(--mdui-color-inverse-primary-light);
+  --mdui-color-primary-fixed: var(--mdui-color-primary-fixed-light);
+  --mdui-color-on-primary-fixed: var(--mdui-color-on-primary-fixed-light);
+  --mdui-color-primary-fixed-dim: var(--mdui-color-primary-fixed-dim-light);
+  --mdui-color-on-primary-fixed-variant: var(--mdui-color-on-primary-fixed-variant-light);
+  --mdui-color-secondary-fixed: var(--mdui-color-secondary-fixed-light);
+  --mdui-color-on-secondary-fixed: var(--mdui-color-on-secondary-fixed-light);
+  --mdui-color-secondary-fixed-dim: var(--mdui-color-secondary-fixed-dim-light);
+  --mdui-color-on-secondary-fixed-variant: var(--mdui-color-on-secondary-fixed-variant-light);
+  --mdui-color-tertiary-fixed: var(--mdui-color-tertiary-fixed-light);
+  --mdui-color-on-tertiary-fixed: var(--mdui-color-on-tertiary-fixed-light);
+  --mdui-color-tertiary-fixed-dim: var(--mdui-color-tertiary-fixed-dim-light);
+  --mdui-color-on-tertiary-fixed-variant: var(--mdui-color-on-tertiary-fixed-variant-light);
+  --mdui-color-surface-dim: var(--mdui-color-surface-dim-light);
+  --mdui-color-surface-bright: var(--mdui-color-surface-bright-light);
+  --mdui-color-surface-container-lowest: var(--mdui-color-surface-container-lowest-light);
+  --mdui-color-surface-container-low: var(--mdui-color-surface-container-low-light);
+  --mdui-color-surface-container: var(--mdui-color-surface-container-light);
+  --mdui-color-surface-container-high: var(--mdui-color-surface-container-high-light);
+  --mdui-color-surface-container-highest: var(--mdui-color-surface-container-highest-light);
+    }
