@@ -534,9 +534,10 @@
   }
 
   // 主题切换需在所有页面生效（手机端弹窗在文章页也存在），故独立于 build 调用
+  // 注意：必须先 build() 注入 THEME 卡片按钮，再 initTheme() 绑定点击与高亮
   function boot() {
-    initTheme();
     build();
+    initTheme();
   }
 
   if (document.readyState === 'loading') {
