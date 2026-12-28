@@ -352,9 +352,11 @@
       });
     }
 
-    // 1) 首页卡片区的三个按钮
-    document.querySelectorAll('.ivo-theme__btn').forEach(function (b) {
-      b.addEventListener('click', function () { apply(b.getAttribute('data-mode')); });
+    // 1) 首页卡片区的三个按钮：事件委托，无论按钮何时插入 DOM 都能可靠触发
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var btn = t && t.closest ? t.closest('.ivo-theme__btn') : null;
+      if (btn) apply(btn.getAttribute('data-mode'));
     });
 
     // 2) 手机端顶栏「显示模式」弹窗的三个选项：capture 阶段直接接管，
