@@ -645,20 +645,26 @@ body.mdui-theme-light {
  * 友链页（/links/）重排：消除列表下方的空白
  * 只作用于友链页，不影响其他页面与主题原有样式
  * ============================================================ */
-body.ivo-friends-page {
+body.ivo-friends-page,
+body.ivo-tall-page {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
-body.ivo-friends-page .main {
+body.ivo-friends-page .main,
+body.ivo-tall-page .main {
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
 }
-body.ivo-friends-page .page-transition-container {
+body.ivo-friends-page .page-transition-container,
+body.ivo-tall-page .page-transition-container {
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
+}
+body.ivo-tall-page .articles-container {
+  flex: 1;
 }
 body.ivo-friends-page .friends-page {
   flex: 1;

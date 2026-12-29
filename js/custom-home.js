@@ -585,6 +585,9 @@
   function initFriendsPage() {
     var page = document.querySelector('.friends-page');
     document.body.classList.toggle('ivo-friends-page', !!page);
+    // 「博客说一说」等短页面同样需要页脚贴底，避免深色模式下方露白
+    var talkPage = document.querySelector('.talk-card, .no-talks');
+    document.body.classList.toggle('ivo-tall-page', !!talkPage);
     if (!page || page.querySelector('.ivo-friends-join')) return;
 
     var join = el('div', 'ivo-friends-join',
