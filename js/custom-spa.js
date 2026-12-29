@@ -121,4 +121,29 @@
   window.addEventListener('popstate', function () {
     navigate(location.href, false);
   });
+
+  // 兜底：若浏览器/CDN 命中过期缓存的归档页（已删除的旧文章仍留在列表里），
+  // 后台核对最新页面并自动替换，避免用户继续看到已删内容
+  function initStaleGuard() {
+    if (!document.querySelector('.archives-page')) return;
+    var container = document.querySelector('.page-transition-container');
+    if (!container) return;
+    var currentCount = container.querySelectorAll('.archives-post-item').length;
+    var fetchUrl = location.pathname + '?_guard=' + Date.now();
+    fetch(fetchUrl, { credentials: 'same-origin', cache: 'no-store', headers: { 'X-Requested-With': 'custom-spa' } })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (html) {
+        if (!html) return;
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var fresh = doc.querySelector('.page-transition-container');
+        if (!fresh) return;
+        if (fresh.querySelectorAll('.archives-post-item').length === currentCount) return;
+        container.innerHTML = fresh.innerHTML;
+        history.replaceState(null, '', location.pathname + '?_fresh=' + Date.now());
+        if (typeof window.IVO_HOME_RERENDER === 'function') window.IVO_HOME_RERENDER();
+        execScripts(fresh);
+      })
+      .catch(function () {});
+  }
+  initStaleGuard();
 })();
