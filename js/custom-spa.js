@@ -67,7 +67,9 @@
     var container = document.querySelector('.page-transition-container');
     if (container) container.style.opacity = '0.6';
 
-    fetch(url, { credentials: 'same-origin', headers: { 'X-Requested-With': 'custom-spa' } })
+    // 绕过浏览器/CDN 的 max-age=600 HTML 缓存，避免删改内容后站内跳转仍显示旧页面
+    var fetchUrl = url + (url.indexOf('?') === -1 ? '?' : '&') + '_spa=' + Date.now();
+    fetch(fetchUrl, { credentials: 'same-origin', cache: 'no-store', headers: { 'X-Requested-With': 'custom-spa' } })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.text();
