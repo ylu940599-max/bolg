@@ -637,3 +637,151 @@ body.mdui-theme-light {
   --mdui-color-surface-container-high: var(--mdui-color-surface-container-high-light);
   --mdui-color-surface-container-highest: var(--mdui-color-surface-container-highest-light);
     }
+
+/* ============================================================
+ * 友链页（/links/）重排：消除列表下方的空白
+ * 只作用于友链页，不影响其他页面与主题原有样式
+ * ============================================================ */
+body.ivo-friends-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body.ivo-friends-page .main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+body.ivo-friends-page .page-transition-container {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+body.ivo-friends-page .friends-page {
+  flex: 1;
+  justify-content: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+body.ivo-friends-page .friends-header {
+  padding: 28px 32px;
+}
+body.ivo-friends-page .friends-header mdui-typography[variant="h3"] {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+body.ivo-friends-page .friends-header mdui-typography[variant="h6"] {
+  display: block;
+  font-size: .9rem;
+}
+
+/* 新增：交换友链卡片 */
+.ivo-friends-join {
+  width: 100%;
+  border-radius: 20px;
+  padding: 26px 30px;
+  background: rgb(var(--mdui-color-surface-container));
+  border: 1px solid rgb(var(--mdui-color-outline-variant) / .5);
+  color: rgb(var(--mdui-color-on-surface));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.ivo-friends-join::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgb(var(--mdui-color-primary)), rgb(var(--mdui-color-tertiary)));
+  opacity: .75;
+}
+.ivo-friends-join__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ivo-friends-join__icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(var(--mdui-color-primary-container));
+  color: rgb(var(--mdui-color-on-primary-container));
+  font-size: 22px;
+}
+.ivo-friends-join__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+.ivo-friends-join__sub {
+  font-size: .82rem;
+  opacity: .7;
+}
+.ivo-friends-join__desc {
+  font-size: .9rem;
+  line-height: 1.7;
+  opacity: .85;
+  margin: 0;
+}
+.ivo-friends-join__format {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ivo-friends-join__label {
+  font-size: .8rem;
+  opacity: .65;
+  margin-right: 2px;
+}
+.ivo-friends-join__chip {
+  --mdui-chip-height: 30px;
+  --mdui-chip-container-color: rgb(var(--mdui-color-primary-container) / .55);
+  --mdui-chip-label-text-color: rgb(var(--mdui-color-on-primary-container));
+  font-size: .78rem;
+}
+.ivo-friends-join__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+.ivo-friends-join__note {
+  font-size: .78rem;
+  opacity: .6;
+}
+.ivo-friends-join__btn {
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  body.ivo-friends-page .friends-page {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  body.ivo-friends-page .friends-header {
+    padding: 20px;
+  }
+  .ivo-friends-join {
+    padding: 20px;
+    gap: 12px;
+  }
+  .ivo-friends-join__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ivo-friends-join__btn {
+    width: 100%;
+  }
+}

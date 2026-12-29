@@ -578,6 +578,36 @@
     });
   }
 
+  // 友链页：补「交换友链」卡片并让页脚贴底，消除列表下方大片空白
+  function initFriendsPage() {
+    var page = document.querySelector('.friends-page');
+    document.body.classList.toggle('ivo-friends-page', !!page);
+    if (!page || page.querySelector('.ivo-friends-join')) return;
+
+    var join = el('div', 'ivo-friends-join',
+      '<div class="ivo-friends-join__head">' +
+        '<span class="ivo-friends-join__icon"><mdui-icon>link</mdui-icon></span>' +
+        '<div>' +
+          '<div class="ivo-friends-join__title">交换友链</div>' +
+          '<div class="ivo-friends-join__sub">欢迎志同道合的站点互换友链</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="ivo-friends-join__desc">站点内容原创、能够稳定访问即可。按下面的格式在留言板留个言，审核通过后就会出现在上方列表中。</p>' +
+      '<div class="ivo-friends-join__format">' +
+        '<span class="ivo-friends-join__label">申请格式</span>' +
+        '<mdui-chip class="ivo-friends-join__chip">网站名称</mdui-chip>' +
+        '<mdui-chip class="ivo-friends-join__chip">网站地址</mdui-chip>' +
+        '<mdui-chip class="ivo-friends-join__chip">网站简介</mdui-chip>' +
+        '<mdui-chip class="ivo-friends-join__chip">头像链接（可选）</mdui-chip>' +
+      '</div>' +
+      '<div class="ivo-friends-join__foot">' +
+        '<span class="ivo-friends-join__note">留言后我会尽快处理，期待你的站点</span>' +
+        '<mdui-button class="ivo-friends-join__btn" href="/message/" variant="tonal" end-icon="arrow_forward">去留言板申请</mdui-button>' +
+      '</div>'
+    );
+    page.appendChild(join);
+  }
+
   // 主题切换需在所有页面生效（手机端弹窗在文章页也存在），故独立于 build 调用
   // 注意：必须先 build() 注入 THEME 卡片按钮，再 initTheme() 绑定点击与高亮
   function boot() {
@@ -585,11 +615,13 @@
     build();
     initTheme();
     initMusicOutsideClick();
+    initFriendsPage();
     // 供无刷新跳转（custom-spa.js）在回到首页时重新渲染卡片区
     window.IVO_HOME_RERENDER = function () {
       var old = document.querySelector('.ivo-home-wrap');
       if (old && old.parentNode) old.parentNode.removeChild(old);
       build();
+      initFriendsPage();
       if (themeApply) themeApply();
     };
   }
