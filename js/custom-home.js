@@ -353,7 +353,13 @@
         b.classList.toggle('is-active', b.getAttribute('data-mode') === mode);
       });
     }
-    themeApply = apply;
+    // 供无刷新跳转后同步高亮：始终读取已保存的模式，绝不传 undefined 覆盖主题
+    themeApply = function () {
+      var saved;
+      try { saved = localStorage.getItem('displayMode'); } catch (e) {}
+      if (saved && saved !== 'undefined') apply(saved);
+      else apply(current);
+    };
 
     // 无刷新跳转后可能重复调用，监听器只绑定一次，仅同步高亮
     if (window.__ivoThemeListenersBound) {
