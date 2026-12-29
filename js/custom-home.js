@@ -549,12 +549,24 @@
     });
   }
 
+  // 点击音乐面板以外的任意位置收起播放面板（不改动主题自带 music.js）
+  // 面板与音乐球内部的点击不处理，仍由主题自身逻辑控制
+  function initMusicOutsideClick() {
+    document.addEventListener('click', function (e) {
+      var widget = document.getElementById('music-widget');
+      if (!widget || !widget.classList.contains('expanded')) return;
+      if (widget.contains(e.target)) return;
+      widget.classList.remove('expanded');
+    });
+  }
+
   // 主题切换需在所有页面生效（手机端弹窗在文章页也存在），故独立于 build 调用
   // 注意：必须先 build() 注入 THEME 卡片按钮，再 initTheme() 绑定点击与高亮
   function boot() {
     hideNavItems();
     build();
     initTheme();
+    initMusicOutsideClick();
   }
 
   if (document.readyState === 'loading') {
