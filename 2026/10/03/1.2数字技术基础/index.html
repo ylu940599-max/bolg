@@ -1143,11 +1143,11 @@ document.addEventListener('DOMContentLoaded', function() {
       
       <mdui-chip class="toc-meta-chip toc-chip-read" variant="filled">
         <mdui-icon name="schedule" slot="icon"></mdui-icon>
-        10 分钟阅读
+        11 分钟阅读
       </mdui-chip>
       <mdui-chip class="toc-meta-chip toc-chip-words" variant="filled">
         <mdui-icon name="text_snippet" slot="icon"></mdui-icon>
-        2906 字
+        3020 字
       </mdui-chip>
     </div>
     
@@ -2928,15 +2928,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="article-content">
                     <h3 id="一、信息的基本单位—比特bit"><a href="#一、信息的基本单位—比特bit" class="headerlink" title="一、信息的基本单位—比特bit"></a>一、信息的基本单位—比特bit</h3><h6 id="1、比特的定义"><a href="#1、比特的定义" class="headerlink" title="1、比特的定义"></a>1、比特的定义</h6><ol>
 <li>比特只有两种状态：&#x3D;&#x3D;”0”&#x3D;&#x3D; 和 &#x3D;&#x3D;”1”&#x3D;&#x3D; ，没有大小的概念</li>
-<li>既可以表示&#x3D;&#x3D;数值&#x3D;&#x3D;、&#x3D;&#x3D;文字&#x3D;&#x3D;、也可以表示&#x3D;&#x3D;图像&#x3D;&#x3D;、&#x3D;&#x3D;声音&#x3D;&#x3D; </li>
-<li>使用二进制的<strong>原因</strong>：&#x3D;&#x3D;<strong>制造双稳态电路</strong>&#x3D;&#x3D;比&#x3D;&#x3D;<strong>制造多稳态电路</strong>&#x3D;&#x3D;容易（&#x3D;&#x3D;<strong>易于物理实现</strong>&#x3D;&#x3D;）</li>
+<li>既可以表示&#x3D;&#x3D;数值&#x3D;&#x3D;、&#x3D;&#x3D;文字&#x3D;&#x3D;、也可以表示&#x3D;&#x3D;图像&#x3D;&#x3D;、&#x3D;&#x3D;声音&#x3D;&#x3D;  电脑里的文字，图片，声音，视频都可以用0或1存储</li>
+<li>使用二进制的<strong>原因</strong>：&#x3D;&#x3D;<strong>制造双稳态电路</strong>&#x3D;&#x3D;比&#x3D;&#x3D;<strong>制造多稳态电路</strong>&#x3D;&#x3D;容易（&#x3D;&#x3D;<strong>易于物理实现</strong>&#x3D;&#x3D;）<br>补充：<br>1、为什么只用0和1，不用0到9<br>答：硬件电路只做两种状态（通电&#x2F;断电，高电平&#x2F;低电平），亦或者说最简单，做十种电路状态会极其复杂，物理上0和1更容易实现</li>
 </ol>
 <h5 id="2、比特的表示"><a href="#2、比特的表示" class="headerlink" title="2、比特的表示"></a>2、比特的表示</h5><ol>
 <li>每个&#x3D;&#x3D;西文&#x3D;&#x3D;用&#x3D;&#x3D;8个比特&#x3D;&#x3D;表示，称为&#x3D;&#x3D;”字节”&#x3D;&#x3D; &#x3D;&#x3D;(Byte)&#x3D;&#x3D;。&#x3D;&#x3D;<strong>1Byte&#x3D;8bit</strong>&#x3D;&#x3D; </li>
 <li>大写字母 &#x3D;&#x3D;<strong>“B”</strong>&#x3D;&#x3D; 表示&#x3D;&#x3D;字节&#x3D;&#x3D; 。计算机中&#x3D;&#x3D;<strong>最基本</strong>&#x3D;&#x3D;的<strong>储存和处理单元</strong>：&#x3D;&#x3D;<em>字节</em>&#x3D;&#x3D;</li>
 <li>小写字母&#x3D;&#x3D;“b”&#x3D;&#x3D;表示&#x3D;&#x3D;比特&#x3D;&#x3D;。计算机中&#x3D;&#x3D;<strong>最小</strong>&#x3D;&#x3D;的<strong>存储和处理单元</strong>：&#x3D;&#x3D;<em>比特</em>&#x3D;&#x3D;</li>
 </ol>
-<h5 id="3、比特的存储方式"><a href="#3、比特的存储方式" class="headerlink" title="3、比特的存储方式"></a>3、比特的存储方式</h5><p>   使用具有两种稳定状态的器件</p>
+<h5 id="3、比特的存储方式"><a href="#3、比特的存储方式" class="headerlink" title="3、比特的存储方式"></a>3、比特的存储方式</h5><p>   使用具有两种稳定状态的器件  </p>
 <p>| 硬件  | 存储bit的元器件     |        表示方式        |<br>| :– :| :————-: | :——————: |<br>| CPU | &#x3D;&#x3D;触发器&#x3D;&#x3D;       |     &#x3D;&#x3D;电平的高低&#x3D;&#x3D;      |<br>| 硬盘  | &#x3D;&#x3D;磁介质&#x3D;&#x3D;       |      &#x3D;&#x3D;磁化状态&#x3D;&#x3D;      |<br>| 内存  | &#x3D;&#x3D;电容器&#x3D;&#x3D;       |     &#x3D;&#x3D;充电放电状态&#x3D;&#x3D;     |<br>| 光盘  | &#x3D;&#x3D;由内向外的螺旋光道&#x3D;&#x3D; | &#x3D;&#x3D;凹坑<strong>边缘</strong>和内外平坦处&#x3D;&#x3D; |</p>
 <h5 id="4、比特存储单位-（相邻单位之间进换算为-1024-倍）"><a href="#4、比特存储单位-（相邻单位之间进换算为-1024-倍）" class="headerlink" title="4、比特存储单位  （相邻单位之间进换算为 &#x3D;&#x3D;1024&#x3D;&#x3D; 倍）"></a>4、比特存储单位  （相邻单位之间进换算为 &#x3D;&#x3D;1024&#x3D;&#x3D; 倍）</h5><ul>
 <li>千字节（<strong>KB</strong>)， &#x3D;&#x3D;<strong>1KB&#x3D;2<sup>10</sup> B &#x3D; 1024B</strong>&#x3D;&#x3D; </li>
@@ -3015,7 +3015,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <td align="center">&#x3D;&#x3D;<strong>7</strong>&#x3D;&#x3D;</td>
 </tr>
 </tbody></table>
-<p>|</p>
 
                 </div>
             </mdui-card-content>
@@ -3026,16 +3025,16 @@ document.addEventListener('DOMContentLoaded', function() {
             <mdui-card-content>
                 <div class="post-navigation">
                     
-                        <a href="/2026/10/03/1.1%E6%B6%88%E6%81%AF%E4%B8%8E%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF/" class="nav-button">
+                        <a href="/2026/10/03/%E4%BD%BF%E7%94%A8-Hexo-%E6%A1%86%E6%9E%B6%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2/" class="nav-button">
                             <span class="nav-label">上一篇</span>
-                            <span class="nav-title">1.1消息与信息技术</span>
+                            <span class="nav-title">安装 Hexo 框架</span>
                         </a>
                     
                     
                     
-                        <a href="/2026/10/03/%E4%BD%BF%E7%94%A8-Hexo-%E6%A1%86%E6%9E%B6%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2/" class="nav-button">
+                        <a class="nav-button disabled">
                             <span class="nav-label">下一篇</span>
-                            <span class="nav-title">安装 Hexo 框架</span>
+                            <span class="nav-title">没有了</span>
                         </a>
                     
                 </div>
