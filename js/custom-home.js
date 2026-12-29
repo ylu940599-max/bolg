@@ -330,6 +330,8 @@
   function initTheme() {
     var current;
     try { current = localStorage.getItem('displayMode') || 'auto'; } catch (e) { current = 'auto'; }
+    // 纠正旧版本可能写入的无效值（如 "undefined"）
+    if (current !== 'light' && current !== 'dark' && current !== 'auto') current = 'auto';
 
     function isDark(mode) {
       return mode === 'dark' || (mode === 'auto' &&
