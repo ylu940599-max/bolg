@@ -534,6 +534,8 @@
 }
 
 /* ---------- 修复主题明暗切换（原 color.css 把变量映射包在 prefers-color-scheme 媒体查询内，导致系统浅色时手动切深色无效）---------- */
+html { background-color: rgb(var(--mdui-color-surface)); }
+html.mdui-theme-dark,
 body.mdui-theme-dark {
   --mdui-color-primary: var(--mdui-color-primary-dark);
   --mdui-color-surface-tint: var(--mdui-color-surface-tint-dark);
@@ -586,6 +588,7 @@ body.mdui-theme-dark {
   --mdui-color-surface-container-highest: var(--mdui-color-surface-container-highest-dark);
     }
 
+html.mdui-theme-light,
 body.mdui-theme-light {
   --mdui-color-primary: var(--mdui-color-primary-light);
   --mdui-color-surface-tint: var(--mdui-color-surface-tint-light);
@@ -662,6 +665,10 @@ body.ivo-friends-page .friends-page {
   justify-content: center;
   padding-top: 24px;
   padding-bottom: 24px;
+}
+body.ivo-friends-page .friends-page,
+body.ivo-friends-page .friends-page * {
+  box-sizing: border-box;
 }
 body.ivo-friends-page .friends-header {
   padding: 28px 32px;

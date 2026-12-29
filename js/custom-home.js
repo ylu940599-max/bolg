@@ -344,6 +344,9 @@
       var dark = isDark(mode);
       document.body.classList.toggle('mdui-theme-dark', dark);
       document.body.classList.toggle('mdui-theme-light', !dark);
+      // html 也同步明暗类，保证页面不足一屏时底部背景与深色主题一致（不再露白）
+      document.documentElement.classList.toggle('mdui-theme-dark', dark);
+      document.documentElement.classList.toggle('mdui-theme-light', !dark);
       try { localStorage.setItem('displayMode', mode); } catch (e) {}
       // 仅同步桌面菜单的显示值，不派发 change（避免移动端隐藏组件异常）
       var menu = document.querySelector('.appbar-display-mode');
@@ -620,6 +623,11 @@
     window.IVO_HOME_RERENDER = function () {
       var old = document.querySelector('.ivo-home-wrap');
       if (old && old.parentNode) old.parentNode.removeChild(old);
+      // 离开首页时移除极光背景，避免内页页脚下方露出彩色渐变
+      if (!isHome()) {
+        var aurora = document.querySelector('.ivo-home-aurora');
+        if (aurora && aurora.parentNode) aurora.parentNode.removeChild(aurora);
+      }
       build();
       initFriendsPage();
       if (themeApply) themeApply();
