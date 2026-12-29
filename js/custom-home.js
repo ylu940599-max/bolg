@@ -325,6 +325,8 @@
     setInterval(tick, 1000);
   }
 
+  var themeApply = null;
+
   function initTheme() {
     var current;
     try { current = localStorage.getItem('displayMode') || 'auto'; } catch (e) { current = 'auto'; }
@@ -351,6 +353,14 @@
         b.classList.toggle('is-active', b.getAttribute('data-mode') === mode);
       });
     }
+    themeApply = apply;
+
+    // 无刷新跳转后可能重复调用，监听器只绑定一次，仅同步高亮
+    if (window.__ivoThemeListenersBound) {
+      apply(current);
+      return;
+    }
+    window.__ivoThemeListenersBound = true;
 
     // 1) 首页卡片区的三个按钮：事件委托，无论按钮何时插入 DOM 都能可靠触发
     document.addEventListener('click', function (e) {
@@ -567,6 +577,13 @@
     build();
     initTheme();
     initMusicOutsideClick();
+    // 供无刷新跳转（custom-spa.js）在回到首页时重新渲染卡片区
+    window.IVO_HOME_RERENDER = function () {
+      var old = document.querySelector('.ivo-home-wrap');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      build();
+      if (themeApply) themeApply();
+    };
   }
 
   if (document.readyState === 'loading') {
